@@ -31,4 +31,12 @@ journey.md
 AUDIT-SECOPS.md
 deploy/gcloud_key
 deploy/gcloud_key.pub
+deploy/gcloud_key.ppk
 .claude/
+videos/
+
+# export des échanges de session (interne)
+echanges.md
+
+# maquettes de refonte (provisoire)
+public/maquettes/

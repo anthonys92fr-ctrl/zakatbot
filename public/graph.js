@@ -17,7 +17,7 @@ window.GraphViz = (function () {
 
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   const colors = () => ({
-    doc: css("--c-rag"), ent: css("--c-graph"), gold: css("--gold") || "#c9a227",
+    doc: css("--c-rag"), ent: css("--c-graph"), gold: css("--hl") || css("--gold") || "#ffffff",
     text: css("--text"), muted: css("--muted"), line: css("--border-strong"),
   });
 

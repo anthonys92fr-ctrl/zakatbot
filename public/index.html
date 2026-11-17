@@ -6,40 +6,21 @@
   <title>ZakatBot</title>
   <meta name="description" content="ZakatBot compare en direct trois façons de répondre à vos questions sur la zakat : le modèle seul, le RAG et le RAG + Graph RAG, puis un juge LLM analyse la qualité des réponses." />
   <link rel="stylesheet" href="/fonts.css" />
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/style.css?v=20261117c" />
 </head>
 <body>
-  <!-- Fond : motif géométrique islamique + aurore -->
-  <svg class="pattern" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <pattern id="girih" width="120" height="120" patternUnits="userSpaceOnUse">
-        <g fill="none" stroke="currentColor" stroke-width="1">
-          <!-- étoile à 8 branches (rub el hizb) -->
-          <path d="M60 10 L74 46 L110 60 L74 74 L60 110 L46 74 L10 60 L46 46 Z" />
-          <rect x="31.7" y="31.7" width="56.6" height="56.6" transform="rotate(45 60 60)" />
-          <rect x="31.7" y="31.7" width="56.6" height="56.6" />
-          <circle cx="60" cy="60" r="6" />
-          <!-- croix de liaison entre étoiles -->
-          <path d="M0 60 L10 60 M110 60 L120 60 M60 0 L60 10 M60 110 L60 120" />
-          <path d="M0 0 L18 18 M120 0 L102 18 M0 120 L18 102 M120 120 L102 102" />
-        </g>
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#girih)" />
-  </svg>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 
-  <header class="top">
+  <header class="top bar-pill">
     <div class="brand">
       <div class="emblem" aria-hidden="true">
-        <svg viewBox="0 0 100 100" width="52" height="52">
+        <svg viewBox="0 0 100 100" width="34" height="34">
           <defs>
             <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stop-color="#f3d27a"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#8a6a12"/>
             </linearGradient>
           </defs>
           <path d="M50 4 L62 38 L96 50 L62 62 L50 96 L38 62 L4 50 L38 38 Z" fill="url(#gold)" opacity=".95"/>
-          <path d="M50 18 L58 42 L82 50 L58 58 L50 82 L42 58 L18 50 L42 42 Z" fill="var(--panel-solid)"/>
+          <path d="M50 18 L58 42 L82 50 L58 58 L50 82 L42 58 L18 50 L42 42 Z" fill="#04120e"/>
           <path d="M63 36 a17 17 0 1 0 0 28 a13 13 0 1 1 0 -28 z" fill="url(#gold)"/>
           <circle cx="68" cy="40" r="3" fill="url(#gold)"/>
         </svg>
@@ -71,10 +52,22 @@
   </header>
 
   <main class="lab">
+    <div class="rosette" aria-hidden="true">
+      <svg viewBox="-500 -500 1000 1000" fill="none" stroke="#e9c46a" stroke-width="1">
+        <g class="r1" opacity=".5">
+          <rect x="-330" y="-330" width="660" height="660"/><rect x="-330" y="-330" width="660" height="660" transform="rotate(22.5)"/><rect x="-330" y="-330" width="660" height="660" transform="rotate(45)"/><rect x="-330" y="-330" width="660" height="660" transform="rotate(67.5)"/>
+          <circle r="466"/><circle r="330"/>
+        </g>
+        <g class="r2" opacity=".42" stroke="#34d399">
+          <rect x="-205" y="-205" width="410" height="410"/><rect x="-205" y="-205" width="410" height="410" transform="rotate(30)"/><rect x="-205" y="-205" width="410" height="410" transform="rotate(60)"/>
+          <circle r="290"/><circle r="150"/>
+        </g>
+      </svg>
+    </div>
     <section class="hero" id="hero">
-      <div class="hero-ornament" aria-hidden="true"></div>
+      <div class="hero-ghost" lang="ar" aria-hidden="true">زكاة</div>
       <p class="hero-kicker">Troisième pilier de l'islam</p>
-      <h2 class="hero-title">Posez votre question sur la zakat</h2>
+      <h2 class="hero-title">Comprendre la <em>zakat</em>, sous trois lumières</h2>
       <p class="hero-text">Nisab, hawl, calcul sur l'épargne, l'or, les actions ou l'entreprise, zakat al-fitr, bénéficiaires, écoles juridiques, pratique en France : la même question est envoyée à trois moteurs, puis un juge compare les réponses.</p>
       <div class="suggestions" id="suggestions">
         <button type="button" class="sugg">Quel est le nisab aujourd'hui et comment le choisir, or ou argent ?</button>
@@ -90,20 +83,19 @@
     <section class="arena" id="arena">
       <article class="lane" data-mode="llm" style="--lane: var(--c-llm)">
         <header class="lane-head">
-          <div class="lane-title"><span class="orb"></span><h2>LLM seul</h2><span class="tag">A</span></div>
+          <div class="lane-title"><span class="badge-l"><span>A</span></span><div><h2>LLM seul</h2><p class="lane-desc">Le modèle répond uniquement avec ses connaissances internes.</p></div></div>
           <div class="metrics">
             <span class="metric" title="Temps jusqu'au premier token"><b data-m="first">—</b> 1er token</span>
             <span class="metric" title="Durée totale"><b data-m="total">—</b> total</span>
             <span class="metric" title="Tokens de cette réponse (prompt + réponse)"><b data-m="tokens">—</b> tokens</span>
           </div>
         </header>
-        <p class="lane-desc">Beam répond uniquement avec ses connaissances internes.</p>
         <div class="thread" data-thread></div>
       </article>
 
       <article class="lane" data-mode="rag" style="--lane: var(--c-rag)">
         <header class="lane-head">
-          <div class="lane-title"><span class="orb"></span><h2>RAG</h2><span class="tag">B</span></div>
+          <div class="lane-title"><span class="badge-l"><span>B</span></span><div><h2>RAG</h2><p class="lane-desc">Recherche hybride BM25 + vecteurs dans les fiches et les PDF, passages injectés dans le prompt.</p></div></div>
           <div class="metrics">
             <span class="metric" title="Temps de recherche"><b data-m="ctx">—</b> recherche</span>
             <span class="metric" title="Temps jusqu'au premier token"><b data-m="first">—</b> 1er token</span>
@@ -111,13 +103,12 @@
             <span class="metric" title="Tokens de cette réponse (prompt + réponse)"><b data-m="tokens">—</b> tokens</span>
           </div>
         </header>
-        <p class="lane-desc">Recherche hybride BM25 + vecteurs dans les fiches et les PDF, passages injectés dans le prompt.</p>
         <div class="thread" data-thread></div>
       </article>
 
       <article class="lane" data-mode="graph" style="--lane: var(--c-graph)">
         <header class="lane-head">
-          <div class="lane-title"><span class="orb"></span><h2>RAG + Graph RAG</h2><span class="tag">C</span></div>
+          <div class="lane-title"><span class="badge-l"><span>C</span></span><div><h2>RAG + Graph RAG</h2><p class="lane-desc">Passages + sous-graphe d'entités et relations, pour raisonner à travers plusieurs sources.</p></div></div>
           <div class="metrics">
             <span class="metric" title="Temps de recherche"><b data-m="ctx">—</b> recherche</span>
             <span class="metric" title="Temps jusqu'au premier token"><b data-m="first">—</b> 1er token</span>
@@ -125,7 +116,6 @@
             <span class="metric" title="Tokens de cette réponse (prompt + réponse)"><b data-m="tokens">—</b> tokens</span>
           </div>
         </header>
-        <p class="lane-desc">Passages + sous-graphe d'entités et relations, pour raisonner à travers plusieurs sources.</p>
         <div class="thread" data-thread></div>
       </article>
     </section>
@@ -138,7 +128,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7l7-4 7 4M5 7l-3 7a4 4 0 0 0 6 0l-3-7M19 7l-3 7a4 4 0 0 0 6 0l-3-7M8 21h8"/></svg>
             Juge LLM
           </h2>
-          <p class="sub">Beam évalue les trois réponses sur quatre critères et explique ce qui s'est passé.</p>
+          <p class="sub">Le juge évalue les trois réponses sur quatre critères et explique ce qui s'est passé.</p>
         </div>
         <div class="judge-state" id="judgeState"></div>
       </header>
@@ -149,7 +139,7 @@
       <header class="gv-head">
         <div>
           <h2>Graphe de connaissances</h2>
-          <p class="sub">Documents indexés (carrés) et entités extraites par Beam (ronds), reliés par les mentions et les relations. Survolez un nœud ; les entités utilisées par la dernière réponse C sont mises en avant.</p>
+          <p class="sub">Documents indexés (carrés) et entités extraites par le modèle (ronds), reliés par les mentions et les relations. Survolez un nœud ; les entités utilisées par la dernière réponse C sont mises en avant.</p>
         </div>
         <div class="gv-tools">
           <input id="gvSearch" type="search" placeholder="Filtrer une entité ou un fichier…" aria-label="Filtrer le graphe" />
@@ -159,7 +149,7 @@
       <div class="gv-stage">
         <canvas id="gvCanvas" aria-label="Visualisation du graphe de connaissances" role="img"></canvas>
         <div class="gv-tip" id="gvTip" hidden></div>
-        <p class="gv-empty" id="gvEmpty" hidden>Aucun graphe : lance <code>npm run index</code> avec ta clé Reflection pour l'extraire.</p>
+        <p class="gv-empty" id="gvEmpty" hidden>Aucun graphe : lance <code>npm run index</code> avec un modèle configuré pour l'extraire.</p>
       </div>
     </section>
   </main>
@@ -200,7 +190,7 @@
     </div>
   </template>
 
-  <script src="/graph.js"></script>
-  <script src="/app.js"></script>
+  <script src="/graph.js?v=20261117c"></script>
+  <script src="/app.js?v=20261117c"></script>
 </body>
 </html>

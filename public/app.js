@@ -22,10 +22,12 @@ function applyModes(list) {
     : MODES.length === 2
       ? `Nisab, hawl, calcul, zakat al-fitr, bénéficiaires, écoles juridiques, pratique en France : la même question est envoyée à deux moteurs (${names[MODES[0]]} et ${names[MODES[1]]})${J ? ", puis un juge compare les réponses" : ""}.`
       : `Nisab, hawl, calcul, zakat al-fitr, bénéficiaires, écoles juridiques, pratique en France : le moteur ${names[MODES[0]]} répond${J ? ", puis un juge évalue la réponse" : ""}.`;
+  const ttl = document.querySelector(".hero-title");
+  if (ttl) ttl.innerHTML = MODES.length === 1 ? "Comprendre la <em>zakat</em>, source après source" : `Comprendre la <em>zakat</em>, sous ${MODES.length === 3 ? "trois" : "deux"} lumières`;
   const sub = document.querySelector(".brand .sub");
   if (sub) sub.textContent = `Comprendre, calculer et donner la zakat — ${MODES.length === 3 ? "trois moteurs" : MODES.length === 2 ? "deux moteurs" : "un moteur"}${J ? ", un juge" : ""}.`;
   const jd = document.querySelector(".judge-head .sub");
-  if (jd) jd.textContent = MODES.length === 1 ? "Beam évalue la réponse sur quatre critères et explique ce qui s'est passé." : `Beam évalue les ${MODES.length === 3 ? "trois" : "deux"} réponses sur quatre critères et explique ce qui s'est passé.`;
+  if (jd) jd.textContent = MODES.length === 1 ? "Le juge évalue la réponse sur quatre critères et explique ce qui s'est passé." : `Le juge évalue les ${MODES.length === 3 ? "trois" : "deux"} réponses sur quatre critères et explique ce qui s'est passé.`;
 }
 const LETTERS = { llm: "A", rag: "B", graph: "C" };
 const LABELS = { llm: "LLM seul", rag: "RAG", graph: "RAG + Graph RAG" };
@@ -294,7 +296,7 @@ function renderJudge(j) {
     card.className = "score-card" + (judged.length > 1 && j.gagnant === L ? " winner" : "");
     card.style.setProperty("--lane", `var(--c-${mode})`);
     card.innerHTML = `
-      <div class="score-top"><h3>${L} · ${LABELS[mode]}</h3><div class="score-total">${s.total ?? "—"}<small>/10</small></div></div>
+      <div class="score-top"><h3>${L} · ${LABELS[mode]}</h3><div class="dial" style="--v:${(s.total ?? 0) * 10}"><div class="score-total">${s.total ?? "—"}<small>/10</small></div></div></div>
       <div class="bars">${crit.map(([k, lbl]) => `<div class="bar"><span>${lbl}</span><div class="track"><div class="fill" data-w="${(s[k] ?? 0) * 10}"></div></div><b>${s[k] ?? "—"}</b></div>`).join("")}</div>
       <div class="analysis">${md(j.analyses?.[L] || "")}</div>`;
     grid.appendChild(card);

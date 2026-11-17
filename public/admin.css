@@ -135,3 +135,16 @@
 .legal .notice { padding: 12px 14px; border-radius: var(--r-md); border: 1px solid color-mix(in srgb, var(--gold) 50%, var(--border)); background: color-mix(in srgb, var(--gold) 10%, transparent); }
 .legal .table td, .legal .table th { font-size: 13px; vertical-align: top; }
 .legal-foot { color: var(--muted); font-size: 12px; margin-top: 24px; }
+
+/* ===== Thème « Nuit d'émeraude » : contrastes sur fond or ===== */
+.tab { min-height: 40px; }
+.tab.active, .btn.primary { color: var(--on-gold); background: linear-gradient(135deg, #fff0bd, var(--gold) 45%, var(--gold-2)); }
+.btn.primary small { color: rgba(28, 21, 3, .75); }
+.mc-check { color: var(--on-gold); background: linear-gradient(135deg, #fff0bd, var(--gold)); }
+.switch:checked { background: var(--gold); } .switch:checked::after { background: var(--on-gold); }
+.yes, .job-state.ok, .type.md { color: var(--c-rag); }
+.uploads li.ok { border-color: color-mix(in srgb, var(--c-rag) 50%, transparent); }
+.log { background: rgba(0, 0, 0, .45); color: #d1fae5; }
+.panel h2, .legal h2 { font-weight: 600; }
+.panel { background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .015)); }
+.back { border-radius: 50%; }
